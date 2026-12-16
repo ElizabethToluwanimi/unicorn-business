@@ -3,6 +3,7 @@ import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "./supabase/server";
+import { isSetupError } from "./errors";
 import { todayIn } from "./periods";
 import type { Business } from "./types";
 
@@ -19,12 +20,14 @@ export const getUser = cache(async () => {
 export const getContext = cache(async () => {
   const { db, user } = await getUser();
   if (!user) return null;
-  const [{ data: profile }, { data: members }, { data: businesses }, { data: adminRow }] = await Promise.all([
+  const [{ data: profile }, { data: members }, { data: businesses, error }, { data: adminRow }] = await Promise.all([
     db.from("profiles").select("full_name,email,phone,suspended_at").eq("id", user.id).maybeSingle(),
     db.from("business_members").select("business_id,role").eq("user_id", user.id),
     db.from("businesses").select("*").order("created_at"),
     db.from("platform_admins").select("user_id").eq("user_id", user.id).maybeSingle(),
   ]);
+  // A dropped connection must not look like "no business yet", or an owner would be sent to set up a second one.
+  if (error && !isSetupError(error)) throw new Error(error.message);
   const list = (businesses ?? []) as Business[];
   const wanted = (await cookies()).get(BUSINESS_COOKIE)?.value;
   const business = list.find((b) => b.id === wanted) ?? list[0] ?? null;

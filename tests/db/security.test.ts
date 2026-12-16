@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import { admin, as, newShop, newUser, pool } from "./helpers";
 afterAll(() => pool.end());
@@ -168,5 +169,25 @@ describe("roles", () => {
     await as(boss, "select admin_action('suspend_user',$1)", [{ id: s.user }]);
     await expect(s.rec("expense", { amount: 1 })).rejects.toThrow(/do not have access/);
     expect((await as(boss, "select admin_list('audit') r"))[0].r[0].action).toBe("suspend_user");
+  });
+});
+
+describe("setup", () => {
+  it("an account made before the database was set up can still create a business", async () => {
+    const u = await newUser("Early Bird");
+    await admin("delete from profiles where id=$1", [u]);
+    await as(u, "select create_business($1)", [{ name: "Early Shop", category: "Fashion" }]);
+    expect(await as(u, "select full_name, email from profiles")).toEqual([
+      { full_name: "Early Bird", email: `${u}@example.test` },
+    ]);
+    expect(await as(u, "select name from businesses")).toEqual([{ name: "Early Shop" }]);
+  });
+
+  it("the setup check reports every file as done, and the repair file can be run again", async () => {
+    const sql = (f: string) => readFileSync(`supabase/${f}`, "utf8");
+    await admin(sql("migrations/20260101000005_repair_profiles.sql"));
+    const rows = await admin(sql("check-setup.sql"));
+    expect(rows).toHaveLength(5);
+    expect(rows.every((r) => r.status === "Done")).toBe(true);
   });
 });

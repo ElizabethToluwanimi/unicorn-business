@@ -9,6 +9,8 @@ Create a Supabase project. Then either:
 - **Dashboard:** open SQL Editor and run each file in `supabase/migrations` in name order, or
 - **Command line:** `npx supabase link --project-ref YOUR_REF`, then `npx supabase db push`.
 
+**Do this before anyone registers.** To see which files have been run, run `supabase/check-setup.sql` in the SQL Editor.
+
 This creates the tables, rules, functions, security policies and two private storage buckets.
 
 ## 2. Sign-in settings (Supabase > Authentication)
