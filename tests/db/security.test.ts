@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { afterAll, describe, expect, it } from "vitest";
 import { admin, as, newShop, newUser, pool } from "./helpers";
@@ -189,5 +190,12 @@ describe("setup", () => {
     const rows = await admin(sql("check-setup.sql"));
     expect(rows).toHaveLength(5);
     expect(rows.every((r) => r.status === "Done")).toBe(true);
+  });
+
+  it("the one-paste setup file matches the migrations", () => {
+    execFileSync(process.execPath, [
+      "-e",
+      `import("./scripts/build-setup-sql.mjs").then((m) => { if (m.setupSql() !== require("node:fs").readFileSync("supabase/setup-all.sql", "utf8")) process.exit(1); })`,
+    ]);
   });
 });

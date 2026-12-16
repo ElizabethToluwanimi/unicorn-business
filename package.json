@@ -14,7 +14,8 @@
     "build:e2e": "node tests/support/build-e2e.mjs",
     "test:e2e": "npm run build:e2e && playwright test",
     "format": "prettier --write .",
-    "eval:handwriting": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/eval-handwriting.ts"
+    "eval:handwriting": "tsx --conditions=react-server --tsconfig tsconfig.json scripts/eval-handwriting.ts",
+    "build:setup-sql": "node scripts/build-setup-sql.mjs"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",

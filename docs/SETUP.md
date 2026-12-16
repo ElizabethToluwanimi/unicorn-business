@@ -6,7 +6,7 @@ You need Node 22 or newer, a Supabase project and, to go live, a Vercel account.
 
 Create a Supabase project. Then either:
 
-- **Dashboard:** open SQL Editor and run each file in `supabase/migrations` in name order, or
+- **Dashboard (easiest):** open SQL Editor, paste in all of `supabase/setup-all.sql` and press Run once. It finishes by listing five files marked Done, or
 - **Command line:** `npx supabase link --project-ref YOUR_REF`, then `npx supabase db push`.
 
 **Do this before anyone registers.** To see which files have been run, run `supabase/check-setup.sql` in the SQL Editor.

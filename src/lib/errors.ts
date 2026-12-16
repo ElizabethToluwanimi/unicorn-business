@@ -16,7 +16,7 @@ export function friendly(e: DbError): { error: string; code?: string } {
   if (isSetupError(e))
     return {
       error:
-        "The BizMind database is not fully set up yet. Run every file in supabase/migrations, in order, then try again.",
+        "The BizMind database is not fully set up yet. Run supabase/setup-all.sql in the Supabase SQL Editor, then try again.",
       code: "SETUP",
     };
   // Anything unexpected goes to the server log in full. The person sees a code they can quote.
