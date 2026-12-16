@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "incremental": false,
+    "plugins": [],
+    "paths": { "@/*": ["../src/*"] }
+  },
+  "include": ["./**/*.ts", "./**/*.mts", "../vitest.config.mts", "../playwright.config.ts"],
+  "exclude": []
+}

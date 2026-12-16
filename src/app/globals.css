@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "@fontsource/caveat/600.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-hand: "Caveat", cursive;
+  --color-navy: #12284c;
+  --color-navy-deep: #0c1c38;
+  --color-navy-soft: #e8edf6;
+  --color-link: #1f4e9c;
+  --color-page: #f4f6f9;
+  --color-line: #dce2ea;
+  --color-ink: #16213a;
+  --color-muted: #52607a;
+  --color-good: #17734a;
+  --color-good-soft: #e6f4ec;
+  --color-warn: #8a4b08;
+  --color-warn-soft: #fdf2df;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fcebea;
+}
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    font-feature-settings: "tnum";
+  }
+  button:not(:disabled),
+  [role="button"],
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid #6f9be0;
+    outline-offset: 2px;
+  }
+  input[type="number"] {
+    appearance: textfield;
+  }
+}
+@layer components {
+  /* Inputs are 16px so phones do not zoom in when one is tapped. */
+  .control {
+    @apply text-ink disabled:bg-page disabled:text-muted block min-h-12 w-full rounded-lg border border-[#b9c3d1] bg-white px-3 text-base placeholder:text-[#76839a];
+  }
+  .control[aria-invalid="true"] {
+    @apply border-bad;
+  }
+  textarea.control {
+    @apply py-2.5;
+  }
+  /* The record book: entries on ruled lines, dates kept in the margin. */
+  .book {
+    @apply border-line overflow-hidden rounded-xl border bg-white;
+  }
+  .book-row {
+    @apply border-line grid grid-cols-[3.5rem_1fr_auto] items-stretch border-b last:border-b-0;
+  }
+  .book-date {
+    @apply text-muted flex flex-col justify-center border-r-[3px] border-double border-[#c3cede] py-3 text-center text-xs leading-tight;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+@media print {
+  nav,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
